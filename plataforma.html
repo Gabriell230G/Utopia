@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>UTOPIA Plataforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="css/plataforma.css">
+</head>
+<body>
+
+<div id="header">
+  <div class="logo">
+    <div class="logo-icon"></div>
+    <div>
+      <div class="logo-text">UTOPIA</div>
+      <div class="logo-sub">URBAN INTELLIGENCE PLATFORM · SÃO PAULO</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <div class="hstat"><div class="val">15</div><div class="lbl">MUNICÍPIOS</div></div>
+    <div class="hstat"><div class="val" style="color:var(--green)">NASA · IBGE · ESA</div><div class="lbl">FONTES ATIVAS</div></div>
+    <div class="hstat"><div class="val" id="h-pts" style="color:var(--purple)">0</div><div class="lbl">PONTOS ESTRATÉGICOS</div></div>
+    <a href="index.html" style="padding:5px 12px;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:1px;cursor:pointer;text-decoration:none;font-weight:700;">← INÍCIO</a>
+    <a href="dashboard.html" style="padding:5px 12px;background:transparent;border:1px solid rgba(56,189,248,0.3);border-radius:4px;color:var(--cyan);font-family:var(--mono);font-size:10px;letter-spacing:1px;cursor:pointer;text-decoration:none;font-weight:700;">📊 DASHBOARD</a>
+  <div class="status-dot"></div>
+  </div>
+</div>
+
+<div id="body">
+  <div id="sidebar">
+    <div class="sb-top">
+      <div class="hud-stats">
+        <div class="hud-stat"><div class="hs-val">645</div><div class="hs-lbl">MUNICÍPIOS</div></div>
+        <div class="hud-stat"><div class="hs-val" style="color:var(--green)">LIVE</div><div class="hs-lbl">SATÉLITE</div></div>
+        <div class="hud-stat"><div class="hs-val" style="color:var(--amber)" id="hud-score">--</div><div class="hs-lbl">SCORE</div></div>
+        <div class="hud-stat"><div class="hs-val" style="color:var(--purple)" id="hud-pts">0</div><div class="hs-lbl">PONTOS</div></div>
+      </div>
+      <div class="sb-title">// MUNICÍPIOS — SCORE ↑</div>
+      <input id="sb-search" type="text" placeholder="Buscar...">
+    </div>
+    <div id="city-list"></div>
+  </div>
+
+  <div id="center">
+    <div id="map-wrap">
+      <div id="map"></div>
+
+      <div id="map-overlay">
+        <button class="lbtn active" onclick="setLayer(this)">▲ RISCO</button>
+        <button class="lbtn" onclick="setLayer(this)">◉ VERDE</button>
+        <button class="lbtn" onclick="setLayer(this)">⬡ INFRA</button>
+        <button class="lbtn" onclick="setLayer(this)">◈ CLIMA</button>
+      </div>
+
+      <div id="mode-badge"></div>
+
+      <!-- LEGEND -->
+      <div id="legend">
+        <div class="leg-title">// PONTOS ESTRATÉGICOS</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Parques / Área verde</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Unidades de saúde</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Estradas / Mobilidade</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--purple)"></div>Escolas</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--cyan)"></div>Drenagem</div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)">● Prioridade 1 = borda vermelha<br>● Prioridade 2 = borda amarela</div>
+      </div>
+
+      <!-- STRATEGIC TOOLBAR -->
+      <div id="strat-bar">
+        <span class="bar-label">VER PONTOS ESTRATÉGICOS:</span>
+        <button class="stbtn" id="sb-park"     onclick="showStrategic('park',this)">    🌳 PARQUES</button>
+        <button class="stbtn" id="sb-hospital" onclick="showStrategic('hospital',this)">🏥 SAÚDE</button>
+        <button class="stbtn" id="sb-road"     onclick="showStrategic('road',this)">    🛣️ ESTRADAS</button>
+        <button class="stbtn" id="sb-school"   onclick="showStrategic('school',this)">  🏫 ESCOLAS</button>
+        <button class="stbtn" id="sb-drain"    onclick="showStrategic('drain',this)">   💧 DRENAGEM</button>
+        <button class="stbtn clr"              onclick="clearStrategic()">              ✕ LIMPAR</button>
+      </div>
+    </div>
+
+    <div id="divider"></div>
+
+    <div id="chat-wrap">
+      <div id="chat-hdr">
+        <div class="chat-av">AI</div>
+        <div>
+          <div class="chat-title">UTOPIA IA</div>
+          <div class="chat-sub" id="chat-sub">Selecione um município para análise</div>
+        </div>
+        <div style="margin-left:auto;font-size:11px;color:var(--muted);font-family:var(--mono);">↕ arraste o divisor</div>
+      </div>
+      <div id="messages">
+        <div id="welcome-msg" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;color:var(--muted);gap:8px;padding:20px;">
+          <div style="font-size:28px;opacity:0.25">◎</div>
+          <div style="font-size:13px;line-height:1.7">Clique em um município no mapa ou na lista<br>para iniciar a análise e ver os pontos estratégicos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="htip"><div class="hn" id="hn"></div><div class="hp" id="hp"></div></div>
+
+<script src="js/plataforma.js"></script>
+
+<!-- CUSTOM TOAST -->
+<div id="toast-overlay" onclick="closeToast()"></div>
+<div id="game-toast">
+  <div class="toast-icon">🗺️</div>
+  <div class="toast-title">SELECIONE UM MUNICÍPIO</div>
+  <div class="toast-msg">Clique em um município na lista lateral<br>ou diretamente no mapa para continuar.</div>
+  <button class="toast-btn" onclick="closeToast()">ENTENDIDO</button>
+</div>
+
+</body>
+</html>

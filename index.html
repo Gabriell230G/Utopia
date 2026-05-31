@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTOPIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     INTRO
+══════════════════════════════════ -->
+<div id="intro">
+  <canvas id="particle-canvas"></canvas>
+  <div class="scan-line"></div>
+
+  <div id="intro-logo">
+    <div id="intro-title">UTOPIA</div>
+    <div id="intro-sub">URBAN INTELLIGENCE PLATFORM · SÃO PAULO · BRASIL</div>
+    <div id="intro-tagline">Toda cidade quer ser uma Utopia.<br>Nós entregamos os dados para ela chegar lá.</div>
+
+    <div id="intro-bar-wrap">
+      <div id="intro-bar-label">
+        <span>INICIALIZANDO SISTEMA</span>
+        <span id="bar-pct">0%</span>
+      </div>
+      <div id="intro-bar"><div id="intro-bar-fill"></div></div>
+    </div>
+
+    <button id="intro-enter" onclick="enterSite()">ACESSAR PLATAFORMA →</button>
+  </div>
+
+  <div id="intro-data">
+    <div class="intro-stat"><div class="iv">645</div><div class="il">MUNICÍPIOS SP</div></div>
+    <div class="intro-stat"><div class="iv">3</div><div class="il">FONTES SATELITAIS</div></div>
+    <div class="intro-stat"><div class="iv">100%</div><div class="il">DADOS REAIS</div></div>
+    <div class="intro-stat"><div class="iv">24/7</div><div class="il">MONITORAMENTO</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SITE
+══════════════════════════════════ -->
+<div id="site">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-dot"></div>
+    <span class="nav-name">UTOPIA</span>
+  </div>
+  <div class="nav-links">
+    <a href="#problem">Problema</a>
+    <a href="#solution">Solução</a>
+    <a href="#how">Como Funciona</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <a href="dashboard.html" class="nav-cta" style="background:transparent;border:1px solid var(--cyan);color:var(--cyan);margin-right:8px;">📊 Dashboard</a><a href="utopia-plataforma-game_1.html" class="nav-cta">Acessar Plataforma →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">
+      <span class="dot"></span>
+      POWERED BY NASA · ESA COPERNICUS · IBGE
+    </div>
+
+    <div class="hero-title reveal reveal-delay-1">
+      <div class="t1">INTELIGÊNCIA</div>
+      <div class="t2">URBANA ESPACIAL</div>
+    </div>
+
+    <p class="hero-subtitle reveal reveal-delay-2">
+      A primeira plataforma brasileira que usa dados de satélite em tempo real para diagnosticar, simular e priorizar intervenções urbanas em São Paulo.
+    </p>
+
+    <div class="hero-btns reveal reveal-delay-3">
+      <a href="plataforma.html" class="btn-primary">Acessar a Plataforma</a>
+      <a href="#how" class="btn-secondary">Como Funciona</a>
+    </div>
+
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="hstat"><div class="n">645</div><div class="l">MUNICÍPIOS SP</div></div>
+      <div class="hstat"><div class="n">3</div><div class="l">SATÉLITES ATIVOS</div></div>
+      <div class="hstat"><div class="n">7</div><div class="l">DIMENSÕES DE ANÁLISE</div></div>
+      <div class="hstat"><div class="n">100%</div><div class="l">DADOS ABERTOS</div></div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>SCROLL</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="section-inner problem-grid">
+    <div>
+      <div class="section-tag reveal">// O PROBLEMA</div>
+      <h2 class="section-title reveal">Cidades crescem.<br><span style="color:var(--red)">Gestores decidem no escuro.</span></h2>
+      <p class="section-body reveal">
+        Prefeitos, urbanistas e gestores públicos tomam decisões de bilhões de reais baseados em dados desatualizados, planilhas fragmentadas e sem visão espacial integrada. O resultado: investimentos no lugar errado, na hora errada.
+      </p>
+    </div>
+    <div class="problem-cards">
+      <div class="prob-card reveal reveal-delay-1">
+        <div class="prob-icon">🌊</div>
+        <div class="prob-text">
+          <div class="pt">Enchentes evitáveis custam R$ 8,5 bilhões/ano</div>
+          <div class="ps">Infraestrutura de drenagem instalada no ponto errado por falta de análise espacial</div>
+        </div>
+      </div>
+      <div class="prob-card reveal reveal-delay-2">
+        <div class="prob-icon">🏥</div>
+        <div class="prob-text">
+          <div class="pt">42 milhões sem acesso a saúde de qualidade</div>
+          <div class="ps">Hospitais concentrados, periferia desassistida — dados IBGE 2022</div>
+        </div>
+      </div>
+      <div class="prob-card reveal reveal-delay-3">
+        <div class="prob-icon">🌡️</div>
+        <div class="prob-text">
+          <div class="pt">Ilhas de calor urbano atingem +6°C</div>
+          <div class="ps">Sentinel-2 detecta regiões críticas sem nenhuma ação preventiva planejada</div>
+        </div>
+      </div>
+      <div class="prob-card reveal reveal-delay-4">
+        <div class="prob-icon">📊</div>
+        <div class="prob-text">
+          <div class="pt">Gestores sem dados integrados em tempo real</div>
+          <div class="ps">Informações satelitais disponíveis e gratuitas, mas inacessíveis para gestores</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section" id="solution">
+  <div class="section-inner">
+    <div class="section-tag reveal">// A SOLUÇÃO</div>
+    <h2 class="section-title reveal">Uma plataforma que transforma<br><span style="color:var(--cyan)">dados espaciais em decisões urbanas.</span></h2>
+
+    <div class="feat-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">🛰️</div>
+        <div class="feat-title">Dados de Satélite em Tempo Real</div>
+        <div class="feat-desc">NASA FIRMS, ESA Sentinel-1 e Sentinel-2 alimentam a plataforma a cada 6 horas com dados de enchentes, vegetação, temperatura e mudanças urbanas.</div>
+        <span class="feat-tag">NASA · ESA · COPERNICUS</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Índice Utopia por Município</div>
+        <div class="feat-desc">Score 0–100 calculado automaticamente cruzando 7 dimensões: área verde, risco de enchente, infraestrutura, saúde, educação, densidade e IDH.</div>
+        <span class="feat-tag">IBGE 2022 + PNUD</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-title">Pontos Estratégicos no Mapa</div>
+        <div class="feat-desc">IA analisa o município e indica exatamente ONDE construir parques, hospitais, escolas e sistemas de drenagem para maximizar o impacto por real investido.</div>
+        <span class="feat-tag">ANÁLISE GEOESPACIAL</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">🎮</div>
+        <div class="feat-title">Simulação City-Builder</div>
+        <div class="feat-desc">Interface inspirada em City Skylines: o gestor simula intervenções no mapa e vê em tempo real como cada decisão impacta o score do município.</div>
+        <span class="feat-tag">SIMULAÇÃO INTERATIVA</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">Assistente IA Integrado</div>
+        <div class="feat-desc">Sistema de árvore de decisão inteligente que responde perguntas técnicas sobre qualquer município: riscos, projeções, custos e benchmarks internacionais.</div>
+        <span class="feat-tag">INTELIGÊNCIA ARTIFICIAL</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🚨</div>
+        <div class="feat-title">Modo Emergência</div>
+        <div class="feat-desc">Integração com a International Charter Space & Major Disasters: quando um desastre é declarado, a plataforma muda automaticamente para modo de resposta a crises.</div>
+        <span class="feat-tag">INTERNATIONAL CHARTER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="section-tag reveal">// COMO FUNCIONA</div>
+    <h2 class="section-title reveal">Do satélite à<br><span style="color:var(--cyan)">decisão do gestor.</span></h2>
+
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num"><span class="sicon">🛰️</span></div>
+        <div class="step-title">Coleta Espacial</div>
+        <div class="step-desc">APIs da NASA, ESA e IBGE coletam dados a cada 6h: imagens SAR, índice NDVI, dados censitários e alertas de desastres.</div>
+        <div class="step-src">NASA FIRMS<br>ESA SENTINEL<br>IBGE API</div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num"><span class="sicon">⚙️</span></div>
+        <div class="step-title">Processamento</div>
+        <div class="step-desc">Backend Java normaliza e cruza as fontes. Modelos estatísticos calculam o Índice Utopia para cada um dos 645 municípios de SP.</div>
+        <div class="step-src">JAVA + OOP<br>ORACLE DB<br>REST API</div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num"><span class="sicon">🗺️</span></div>
+        <div class="step-title">Análise Espacial</div>
+        <div class="step-desc">Algoritmo geoespacial identifica os pontos estratégicos de maior impacto para cada tipo de intervenção em cada município.</div>
+        <div class="step-src">LEAFLET.JS<br>OPENSTREETMAP<br>GIS ANALYSIS</div>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num"><span class="sicon">📋</span></div>
+        <div class="step-title">Decisão Informada</div>
+        <div class="step-desc">Gestor acessa o dashboard, simula intervenções, consulta a IA e recebe recomendações priorizadas com custo e prazo estimados.</div>
+        <div class="step-src">DASHBOARD<br>IA ASSISTENTE<br>SIMULAÇÃO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <div class="section-inner">
+    <div class="section-tag reveal" style="text-align:center">// IMPACTO POTENCIAL</div>
+    <h2 class="section-title reveal" style="text-align:center">Números que justificam<br><span style="color:var(--cyan)">cada decisão.</span></h2>
+
+    <div class="impact-grid reveal">
+      <div class="impact-card">
+        <div class="impact-num">645<span class="impact-unit"></span></div>
+        <div class="impact-label">Municípios de São Paulo monitorados continuamente</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">46<span class="impact-unit">M</span></div>
+        <div class="impact-label">Habitantes do estado de SP que se beneficiam</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">4,2<span class="impact-unit">x</span></div>
+        <div class="impact-label">Retorno estimado por cada R$ 1 investido com dados precisos</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">6h<span class="impact-unit"></span></div>
+        <div class="impact-label">Ciclo de atualização dos dados satelitais na plataforma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="section" id="sources">
+  <div class="section-inner">
+    <div class="section-tag reveal" style="text-align:center">// FONTES DE DADOS</div>
+    <h2 class="section-title reveal" style="text-align:center">Ciência espacial real.<br><span style="color:var(--cyan)">Não estimativas.</span></h2>
+
+    <div class="src-grid">
+      <div class="src-card reveal reveal-delay-1">
+        <div class="src-logo">🚀</div>
+        <div class="src-name">NASA FIRMS</div>
+        <div class="src-desc">Focos de calor e incêndio em tempo real via MODIS/VIIRS. Atualização a cada 3h.</div>
+      </div>
+      <div class="src-card reveal reveal-delay-2">
+        <div class="src-logo">🌍</div>
+        <div class="src-name">ESA SENTINEL</div>
+        <div class="src-desc">Sentinel-1 (SAR) para enchentes. Sentinel-2 para vegetação (NDVI). Resolução 10m.</div>
+      </div>
+      <div class="src-card reveal reveal-delay-3">
+        <div class="src-logo">📊</div>
+        <div class="src-name">IBGE API</div>
+        <div class="src-desc">Censo 2022 completo: população, renda, IDH, infraestrutura por município.</div>
+      </div>
+      <div class="src-card reveal reveal-delay-4">
+        <div class="src-logo">🌧️</div>
+        <div class="src-name">OPEN-METEO</div>
+        <div class="src-desc">Dados climáticos históricos e previsão por coordenada geográfica. 100% gratuito.</div>
+      </div>
+      <div class="src-card reveal reveal-delay-1">
+        <div class="src-logo">🛟</div>
+        <div class="src-name">INT. CHARTER</div>
+        <div class="src-desc">International Charter Space & Major Disasters. Ativação automática em catástrofes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="section-inner">
+    <div class="section-tag reveal">// ROADMAP</div>
+    <h2 class="section-title reveal">De São Paulo<br><span style="color:var(--cyan)">para o Brasil.</span></h2>
+
+    <div class="roadmap-line">
+      <div class="rm-item done reveal reveal-delay-1">
+        <div class="rm-phase">FASE 1 — 2025</div>
+        <div class="rm-title">MVP São Paulo</div>
+        <div class="rm-items">
+          · 15 municípios críticos<br>
+          · Índice Utopia<br>
+          · Pontos estratégicos<br>
+          · Assistente IA<br>
+          · Simulação interativa
+        </div>
+        <span class="rm-tag tag-done">✓ CONCLUÍDO</span>
+      </div>
+      <div class="rm-item active reveal reveal-delay-2">
+        <div class="rm-phase">FASE 2 — 2026</div>
+        <div class="rm-title">Estado Completo</div>
+        <div class="rm-items">
+          · 645 municípios SP<br>
+          · Dados em tempo real<br>
+          · API para prefeituras<br>
+          · Alertas automáticos<br>
+          · App mobile
+        </div>
+        <span class="rm-tag tag-active">◉ EM DESENVOLVIMENTO</span>
+      </div>
+      <div class="rm-item reveal reveal-delay-3">
+        <div class="rm-phase">FASE 3 — 2027</div>
+        <div class="rm-title">Brasil</div>
+        <div class="rm-items">
+          · Todos os 5.570 municípios<br>
+          · Integração Gov.br<br>
+          · IA preditiva<br>
+          · Painel nacional<br>
+          · Parcerias AEB/INPE
+        </div>
+        <span class="rm-tag tag-next">PRÓXIMA FASE</span>
+      </div>
+      <div class="rm-item reveal reveal-delay-4">
+        <div class="rm-phase">FASE 4 — 2028+</div>
+        <div class="rm-title">América Latina</div>
+        <div class="rm-items">
+          · Expansão regional<br>
+          · Múltiplos idiomas<br>
+          · Parcerias internacionais<br>
+          · Integração ONU-Habitat<br>
+          · Modelo SaaS global
+        </div>
+        <span class="rm-tag tag-next">VISÃO DE FUTURO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="section-inner" style="position:relative;z-index:2;">
+    <div class="section-tag reveal" style="text-align:center;justify-content:center;display:flex">// COMECE AGORA</div>
+    <h2 class="cta-title reveal">Sua cidade merece<br><span style="color:var(--cyan)">decisões melhores.</span></h2>
+    <p class="cta-sub reveal">Acesse a plataforma e veja o diagnóstico completo do seu município.</p>
+    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="plataforma.html" class="btn-primary" style="font-size:18px;padding:16px 48px">Acessar a Plataforma →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div style="width:6px;height:6px;background:var(--cyan);border-radius:50%;"></div>
+    <span>UTOPIA © 2026 · Urban Intelligence Platform</span>
+  </div>
+  <div class="footer-sources">
+    <a href="https://nasa.gov" target="_blank">NASA</a>
+    <a href="https://esa.int" target="_blank">ESA</a>
+    <a href="https://ibge.gov.br" target="_blank">IBGE</a>
+    <a href="https://disasterscharter.org" target="_blank">INT. CHARTER</a>
+    <a href="https://aeb.gov.br" target="_blank">AEB</a>
+  </div>
+</footer>
+
+</div><!-- /site -->
+
+<script src="js/landing.js"></script>
+</body>
+</html>

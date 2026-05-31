@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTOPIA Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div id="header">
+  <div class="logo">
+    <div class="logo-icon"></div>
+    <div><div class="logo-text">UTOPIA</div><div class="logo-sub">DASHBOARD ESTADUAL · SÃO PAULO</div></div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nbtn">← INÍCIO</a>
+    <a href="plataforma.html" class="nbtn">🗺️ PLATAFORMA</a>
+    <span class="nbtn on">📊 DASHBOARD</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div style="text-align:right"><div style="font-size:13px;font-weight:700;font-family:var(--mono);color:var(--green)">NASA · IBGE · ESA</div><div style="font-size:9px;color:var(--muted);letter-spacing:1px">FONTES ATIVAS</div></div>
+    <div class="status-dot"></div>
+  </div>
+</div>
+
+<div id="breadcrumb">
+  <span class="bc on" id="bc0" onclick="goEstado()">SÃO PAULO</span>
+  <span class="bcsep" id="bcs1" style="display:none">›</span>
+  <span class="bc" id="bc1" style="display:none"></span>
+  <span class="bcsep" id="bcs2" style="display:none">›</span>
+  <span class="bc on" id="bc2" style="display:none"></span>
+</div>
+
+<div id="main">
+  <div id="sidebar">
+    <div class="sb-hdr">
+      <div class="sb-lbl">BUSCAR</div>
+      <input id="sb-search" type="text" placeholder="Município ou região..." oninput="filterSidebar(this.value)">
+    </div>
+    <div id="sb-list"></div>
+  </div>
+
+  <div id="content">
+
+    <!-- ══ ESTADO ══ -->
+    <div class="lvl on" id="lvl-estado">
+      <div>
+        <div class="page-tag">// VISÃO GERAL — ESTADO DE SÃO PAULO</div>
+        <div class="page-hdr">
+          <div><div class="page-title">São Paulo</div><div class="page-sub">15 municípios monitorados · IBGE 2022 + NASA FIRMS + ESA Copernicus</div></div>
+          <div style="text-align:right;font-family:var(--mono)">
+            <div style="font-size:32px;font-weight:700;color:var(--cyan);text-shadow:var(--glow-cyan)">64</div>
+            <div style="font-size:9px;color:var(--muted);letter-spacing:2px">ÍNDICE MÉDIO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="krow k4">
+        <div class="kpi" style="--kc:var(--cyan)"><div class="kpi-lbl">MUNICÍPIOS MONITORADOS</div><div class="kpi-val">15<span class="kpi-unit"> mun.</span></div><div class="kpi-sub">645 no estado de SP</div><div class="kpi-delta kup">▲ Cobertura prioritária</div></div>
+        <div class="kpi" style="--kc:var(--red)"><div class="kpi-lbl">MUNICÍPIOS CRÍTICOS</div><div class="kpi-val">4<span class="kpi-unit"> mun.</span></div><div class="kpi-sub">Score abaixo de 55 pts</div><div class="kpi-delta kdn">Carapicuíba · Diadema · Mauá · Guarulhos</div></div>
+        <div class="kpi" style="--kc:var(--amber)"><div class="kpi-lbl">RISCO MÉDIO ENCHENTES</div><div class="kpi-val">52<span class="kpi-unit">%</span></div><div class="kpi-sub">Média estadual — Sentinel-1</div><div class="kpi-delta kdn">▲ +8% projeção 2030</div></div>
+        <div class="kpi" style="--kc:var(--green)"><div class="kpi-lbl">COBERTURA VEGETAL MÉDIA</div><div class="kpi-val">16<span class="kpi-unit">%</span></div><div class="kpi-sub">Média área verde — Sentinel-2</div><div class="kpi-delta kup">▲ Acima meta OMS (12%)</div></div>
+      </div>
+
+      <div class="g21">
+        <div class="panel">
+          <div class="ptitle">REGIÕES — CLIQUE PARA DETALHAR</div>
+          <div class="rgrid" id="rgrid"></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle">ALERTAS SATELITAIS</div>
+          <div class="alist">
+            <div class="aitem crit"><div class="aico">⚠️</div><div><div class="atitle">Risco crítico — Grande SP</div><div class="adesc">4 municípios com flood &gt;60%. Sentinel-1 detectou expansão de áreas vulneráveis em Carapicuíba e Diadema.</div><div class="atime">NASA FIRMS · há 2h</div></div></div>
+            <div class="aitem warn"><div class="aico">🌡️</div><div><div class="atitle">Ilha de calor — Diadema/Mauá</div><div class="adesc">NDVI abaixo de 0.08. Temperatura urbana +5.2°C acima da média regional detectada pelo Sentinel-2.</div><div class="atime">ESA Copernicus · há 6h</div></div></div>
+            <div class="aitem info"><div class="aico">🛰️</div><div><div class="atitle">Dados IBGE 2024 integrados</div><div class="adesc">Estimativas populacionais atualizadas. 3 municípios com crescimento acima de 2% ao ano.</div><div class="atime">IBGE API · há 12h</div></div></div>
+            <div class="aitem ok"><div class="aico">🌿</div><div><div class="atitle">Santos atinge meta verde</div><div class="adesc">Cobertura vegetal de 28% — melhor índice entre os 15 municípios monitorados.</div><div class="atime">Copernicus · há 1d</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="panel">
+          <div class="ptitle">RANKING — ÍNDICE UTOPIA (TODOS OS MUNICÍPIOS)</div>
+          <div class="bchart" id="ranking-chart"></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle">MÉDIA DOS INDICADORES — ESTADO SP</div>
+          <div class="bchart" id="ind-chart"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle">PROJEÇÃO 2030 — COM INTERVENÇÕES vs SEM INTERVENÇÕES</div>
+        <div style="display:flex;gap:16px;margin-bottom:12px;font-size:9px;font-family:var(--mono);color:var(--muted);">
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:14px;height:3px;background:var(--cyan);display:inline-block;border-radius:2px"></span>ATUAL</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:14px;height:3px;background:var(--red);opacity:0.7;display:inline-block;border-radius:2px"></span>2030 SEM INTERVENÇÃO</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:14px;height:3px;background:var(--green);display:inline-block;border-radius:2px"></span>2030 COM INTERVENÇÃO</span>
+        </div>
+        <div id="proj-chart"></div>
+      </div>
+    </div>
+
+    <!-- ══ REGIÃO ══ -->
+    <div class="lvl" id="lvl-regiao">
+      <div>
+        <button class="back-btn" onclick="goEstado()">← VOLTAR AO ESTADO</button>
+        <div class="page-tag" id="reg-tag">// ANÁLISE REGIONAL</div>
+        <div class="page-hdr">
+          <div><div class="page-title" id="reg-title"></div><div class="page-sub" id="reg-sub"></div></div>
+          <div id="reg-score-badge"></div>
+        </div>
+      </div>
+      <div class="krow k3" id="reg-kpis"></div>
+      <div class="g21">
+        <div class="panel">
+          <div class="ptitle">MUNICÍPIOS DA REGIÃO</div>
+          <table class="ctable">
+            <thead><tr><th>MUNICÍPIO</th><th>SCORE</th><th>ENCHENTES</th><th>VERDE</th><th>SAÚDE</th><th>INFRA</th><th>EDU</th></tr></thead>
+            <tbody id="reg-tbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel">
+            <div class="ptitle">INDICADORES DE RISCO — REGIÃO</div>
+            <div class="rmatrix" id="reg-risk"></div>
+          </div>
+          <div class="panel">
+            <div class="ptitle">ALERTAS DA REGIÃO</div>
+            <div class="alist" id="reg-alerts"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">RANKING DOS MUNICÍPIOS DA REGIÃO</div>
+        <div class="bchart" id="reg-ranking"></div>
+      </div>
+    </div>
+
+    <!-- ══ MUNICÍPIO ══ -->
+    <div class="lvl" id="lvl-cidade">
+      <div>
+        <button class="back-btn" id="city-back-btn">← VOLTAR À REGIÃO</button>
+        <div class="page-tag" id="city-tag">// ANÁLISE MUNICIPAL</div>
+        <div class="page-hdr">
+          <div><div class="page-title" id="city-title"></div><div class="page-sub" id="city-sub"></div></div>
+          <div id="city-score-big"></div>
+        </div>
+      </div>
+      <div class="krow k4" id="city-kpis"></div>
+      <div class="g2">
+        <div class="panel">
+          <div class="ptitle">ANÁLISE DE RISCO DETALHADA</div>
+          <div class="rmatrix" id="city-risk"></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle">RECOMENDAÇÕES PRIORITÁRIAS</div>
+          <div id="city-recs"></div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="panel">
+          <div class="ptitle">PROJEÇÃO 2030</div>
+          <div id="city-proj"></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle">COMPARATIVO — MUNICÍPIOS DA REGIÃO</div>
+          <div class="bchart" id="city-compare"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
